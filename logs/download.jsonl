@@ -1,0 +1,8 @@
+{"time": "2026-12-28T23:51:05.371902+00:00", "url": "https://www.cdc.gov/yrbs/files/2019/XXH2019_YRBS_Data.dat", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.380699+00:00", "url": "https://www.cdc.gov/yrbs/files/2019/2019XXH-SAS-Input-Program.sas", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.386075+00:00", "url": "https://www.cdc.gov/yrbs/files/2021/XXH2021_YRBS_Data.dat", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.391119+00:00", "url": "https://www.cdc.gov/yrbs/files/2021/2021XXH-SAS-Input-Program.sas", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.395880+00:00", "url": "https://www.cdc.gov/yrbs/files/2023/XXH2023_YRBS_Data.dat", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.400618+00:00", "url": "https://www.cdc.gov/yrbs/files/2023/2023XXH-SAS-Input-Program.sas", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.405339+00:00", "url": "https://www.cdc.gov/yrbs/files/2025/XXH2025_YRBS_Data.dat", "status": "failed", "error": "curl exit 7"}
+{"time": "2026-12-28T23:51:05.409985+00:00", "url": "https://www.cdc.gov/yrbs/files/2025/2025XXH-SAS-Input-Program.sas", "status": "failed", "error": "curl exit 7"}

@@ -1,0 +1,11 @@
+field,definition,YRBS,GSHS,HBSC,rule
+active_days,days with >=60 minutes activity in past 7 days,PA item,PA item,MVPA item,0-7 after source decoding
+daily_active,all seven days active,derived,derived,derived,1 if active_days=7 else 0 unless missing
+teams,teams played on in past 12 months,sports teams,check local questionnaire,check mandatory coverage,0/1/2/3+ only when comparable
+sad,2 weeks of sadness or hopelessness disrupting activities in past year,sad or hopeless,verify exact question,no assumed equivalent,yes=1 no=0
+lonely,frequent loneliness in past year,verify,loneliness,verify recall window,keep separate from sad
+age,age at survey,age,age,age,retain top and bottom coding
+sex,reported sex,sex,sex,verify item,retain original labels
+weight,sampling weight,weight,weight,verify country,positive finite values only
+psu,primary sampling unit,psu,psu,verify country,nest within survey and cycle
+stratum,sampling stratum,stratum,stratum,verify country,do not pool surveys
