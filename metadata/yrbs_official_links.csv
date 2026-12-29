@@ -1,0 +1,9 @@
+year,data_type,official_url,source_page,verification
+2019,national_ascii,https://www.cdc.gov/yrbs/files/2019/XXH2019_YRBS_Data.dat,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2019,sas_input,https://www.cdc.gov/yrbs/files/2019/2019XXH-SAS-Input-Program.sas,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2021,national_ascii,https://www.cdc.gov/yrbs/files/2021/XXH2021_YRBS_Data.dat,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2021,sas_input,https://www.cdc.gov/yrbs/files/2021/2021XXH-SAS-Input-Program.sas,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2023,national_ascii,https://www.cdc.gov/yrbs/files/2023/XXH2023_YRBS_Data.dat,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2023,sas_input,https://www.cdc.gov/yrbs/files/2023/2023XXH-SAS-Input-Program.sas,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2025,national_ascii,https://www.cdc.gov/yrbs/files/2025/XXH2025_YRBS_Data.dat,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
+2025,sas_input,https://www.cdc.gov/yrbs/files/2025/2025XXH-SAS-Input-Program.sas,https://www.cdc.gov/yrbs/data/national-yrbs-datasets-documentation.html,linked from CDC national datasets page
