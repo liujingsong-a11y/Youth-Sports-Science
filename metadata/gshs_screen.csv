@@ -1,0 +1,6 @@
+area,year,catalog_id,file,records,activity,loneliness,screen,source
+Fiji,2016,656,fji2016,3705,q49,q22,check recall and coding,https://extranet.who.int/ncdsmicrodata/index.php/catalog/656/data-dictionary/F1
+Solomon Islands,2023,992,SLB-2023,1995,pa_days,mh_lonely,verify sampling coverage,https://extranet.who.int/ncdsmicrodata/index.php/catalog/992/data-dictionary/F1
+Wallis and Futuna,2023,994,WLF-2023,919,pa_days,mh_lonely,territory report separately,https://extranet.who.int/ncdsmicrodata/index.php/catalog/994/data-dictionary/F1
+Mongolia,2023,990,MNG2023,3311,,mh_lonely,no matching activity item identified,https://extranet.who.int/ncdsmicrodata/index.php/catalog/990/data-dictionary/F1
+Morocco,2023,982,MAR-Fez2023,4172,,,exclude subnational Fez,https://extranet.who.int/ncdsmicrodata/index.php/catalog/982/data-dictionary
