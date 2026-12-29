@@ -1,12 +1,13 @@
 # Youth-Sports-Science
 
 Independent survey analyses. No participant records are published.
-This is a provisional scaffold. Original intake ZIP unavailable locally.
-No real data analyzed. See logs/download.jsonl for CDC attempts (UTC).
-The initial ZIP transfer also failed (curl 7). WHO access requires terms
-and HBSC microdata requires a request. No applications submitted.
+## National YRBS download verified 2026-12-29
 
-## Intake
+All four national ASCII files and their eight SAS input and format files were downloaded from CDC. See [counts](metadata/yrbs_counts.csv) and [source links and SHA-256 hashes](metadata/yrbs_inventory.csv). The older logs describe an earlier failed attempt.
+
+Run `python3 scripts/audit_yrbs.py --download` with Python 3.9+ and curl. This downloads missing inputs and validates record widths, design fields and the two questionnaire items against CDC recodes. Compare hashes with the committed inventory. The 58,115 paired responses among 61,722 records are unweighted counts before age, team or covariate restrictions. No participant files are committed. GSHS and HBSC remain pending.
+
+## Legacy intake
 
 Python 3.9+, pandas, numpy, curl and pyreadstat for SAV.
 Run `python3 pipeline.py download` for national YRBS ASCII and SAS inputs.
@@ -27,7 +28,7 @@ example.json and repeat. Example only for a hypothetical 1–8 scale:
 ```
 
 Check each cycle's codebook including implied decimals and missing codes.
-The SAS reader supports simple column ranges only. Metadata is conceptual,
+The legacy pipeline.py SAS reader does not support the CDC @position layouts. Use the audit script above for these files. Metadata is conceptual,
 not validated item-level coding. Run separately by country and year.
 Complete cases only. Weighted point estimates only, no design-based inference.
 Do not treat independent surveys as repeated observations of the same individuals.
