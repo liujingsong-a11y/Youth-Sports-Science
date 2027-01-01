@@ -73,8 +73,10 @@ fit_one <- function(d) {
     summarise(n=n(), across(all_of(miss_vars), ~mean(is.na(.x))*100,
                             .names="missing_pct_{.col}"), .groups="drop")
   # Complete-case analytic set; retain design fields and all model covariates.
+  # Primary model does not adjust for total MVPA: it may partly lie downstream
+  # of PE and active commuting. MVPA-adjusted models belong in sensitivity analysis.
   ccvars <- c("pe","travel","friends3","frequent_lonely","joint_favorable",
-              "age","sex","hunger","mvpa","weight","stratum","psu")
+              "age","sex","hunger","weight","stratum","psu")
   a <- d[complete.cases(d[,ccvars]) & d$weight>0,]
   if (nrow(a)<100 || nlevels(droplevels(a$profile))<4) {
     return(list(missing=miss_tbl, miss_profile=miss_by_profile,
@@ -87,7 +89,7 @@ fit_one <- function(d) {
   outcomes <- c("friends3","frequent_lonely","joint_favorable")
   # LPM coefficients are adjusted risk differences (percentage points after x100).
   est <- map_dfr(outcomes, function(y) {
-    form <- as.formula(paste(y, "~ pe * travel + age + sex + hunger + mvpa"))
+    form <- as.formula(paste(y, "~ pe * travel + age + sex + hunger"))
     mod <- tryCatch(svyglm(form, design=des, family=gaussian()), error=function(e) NULL)
     if (is.null(mod)) return(tibble())
     b <- coef(mod); V <- vcov(mod); nm <- names(b)
