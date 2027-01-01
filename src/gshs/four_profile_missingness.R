@@ -19,7 +19,7 @@ source_map <- c(q1="de_age", q2="de_sex", q6="db_hungry", q49="pa_days",
          q54="pf_studentkind", weight="weight", stratum="stratum", psu="psu")
 required <- names(source_map)
 valid_ranges <- list(q1=3:7, q2=1:2, q6=1:5, q49=1:8, q50=1:8,
-                     q51=1:8, q22=1:5, q27=1:4, q54=1:5)
+                     q51=1:6, q22=1:5, q27=1:4, q54=1:5)
 
 clean_one <- function(path) {
   d <- read_dta(path)
