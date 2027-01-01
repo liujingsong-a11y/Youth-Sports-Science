@@ -25,7 +25,7 @@ clean_one <- function(path) {
   d <- read_dta(path)
   names(d) <- tolower(names(d))
   # Accept either source question names or previously harmonized names.
-  for (nm in names(map)) {
+  for (nm in names(source_map)) {
     src <- unname(source_map[[nm]])
     if (!nm %in% names(d) && src %in% names(d)) names(d)[names(d)==src] <- nm
   }
