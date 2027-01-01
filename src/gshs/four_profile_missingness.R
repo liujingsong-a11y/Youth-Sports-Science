@@ -52,6 +52,7 @@ fit_one <- function(d) {
       pe==1 & travel==1 ~ "both",
       pe==1 & travel==0 ~ "pe_only",
       pe==0 & travel==1 ~ "travel_only",
+      is.na(pe) | is.na(travel) ~ NA_character_,
       TRUE ~ "neither"
     ), levels=c("neither","pe_only","travel_only","both")),
     friends3 = as.integer(q27 == 4),
