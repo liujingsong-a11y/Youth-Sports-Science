@@ -106,9 +106,12 @@ fit_one <- function(d) {
         if (label=="both_vs_travel_only") {L["pe"]<-1; L[int]<-1}
       }
       estv <- sum(L*b); sev <- sqrt(as.numeric(t(L)%*%V%*%L))
+      dfr <- tryCatch(degf(des), error=function(e) Inf)
+      crit <- if (is.finite(dfr) && dfr > 0) qt(.975, dfr) else qnorm(.975)
+      pv <- if (is.finite(dfr) && dfr > 0) 2*pt(-abs(estv/sev), df=dfr) else 2*pnorm(-abs(estv/sev))
       tibble(outcome=y, contrast=label, estimate_pp=100*estv,
-             se_pp=100*sev, ci_low=100*(estv-1.96*sev),
-             ci_high=100*(estv+1.96*sev), p_value=2*pnorm(-abs(estv/sev)))
+             se_pp=100*sev, ci_low=100*(estv-crit*sev),
+             ci_high=100*(estv+crit*sev), p_value=pv, design_df=dfr)
     }
     bind_rows(lapply(c("pe_only_vs_neither","travel_only_vs_neither",
                        "both_vs_neither","additive_interaction",
