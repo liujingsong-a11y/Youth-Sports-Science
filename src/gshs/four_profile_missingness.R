@@ -14,10 +14,10 @@ files <- list.files(raw_dir, pattern = "\\.dta$", full.names = TRUE)
 if (!length(files)) stop("No .dta files found in data/raw/gshs. Raw microdata are not stored in GitHub.")
 
 # Harmonized core-item mapping used in the existing Python analysis.
-map <- c(q1="de_age", q2="de_sex", q6="db_hungry", q49="pa_days",
+source_map <- c(q1="de_age", q2="de_sex", q6="db_hungry", q49="pa_days",
          q50="pa_toschool", q51="pa_pe", q22="mh_lonely", q27="mh_friends",
          q54="pf_studentkind", weight="weight", stratum="stratum", psu="psu")
-required <- names(map)
+required <- names(source_map)
 valid_ranges <- list(q1=3:7, q2=1:2, q6=1:5, q49=1:8, q50=1:8,
                      q51=1:8, q22=1:5, q27=1:4, q54=1:5)
 
@@ -26,7 +26,7 @@ clean_one <- function(path) {
   names(d) <- tolower(names(d))
   # Accept either source question names or previously harmonized names.
   for (nm in names(map)) {
-    src <- unname(map[[nm]])
+    src <- unname(source_map[[nm]])
     if (!nm %in% names(d) && src %in% names(d)) names(d)[names(d)==src] <- nm
   }
   miss <- setdiff(required, names(d))
@@ -125,7 +125,7 @@ fit_one <- function(d) {
   list(missing=miss_tbl, miss_profile=miss_by_profile, estimates=est, audit=audit)
 }
 
-res <- map(files, function(f) {
+res <- purrr::map(files, function(f) {
   message("Processing ", basename(f))
   tryCatch(fit_one(clean_one(f)), error=function(e) {
     warning(basename(f), ": ", conditionMessage(e))
@@ -133,7 +133,7 @@ res <- map(files, function(f) {
          audit=tibble(survey_id=tools::file_path_sans_ext(basename(f)), error=conditionMessage(e)))
   })
 })
-names(res) <- map_chr(files, ~tools::file_path_sans_ext(basename(.x)))
+names(res) <- purrr::map_chr(files, ~tools::file_path_sans_ext(basename(.x)))
 write_csv(map_dfr(res, "missing", .id="survey_id"), file.path(out_dir,"missingness_overall.csv"))
 write_csv(map_dfr(res, "miss_profile", .id="survey_id"), file.path(out_dir,"missingness_by_profile.csv"))
 write_csv(map_dfr(res, "estimates", .id="survey_id"), file.path(out_dir,"country_estimates.csv"))
