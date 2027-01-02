@@ -144,6 +144,17 @@ The exact-match model's 13 available outcome-wave estimates were adjusted togeth
 ### 3.5 Split-sample similarity analysis
 A key robustness analysis recalculated peer similarity from the opposite randomly assigned half of each school/cluster, reducing direct mechanical overlap between an individual's own response and the peer exposure. Similarity was defined as the weighted share of students whose activity category was within one category of the respondent's. This analysis showed positive associations with HBSC classmate support across four historical and recent waves: HBSC 2006, 0.0058 (95% CI 0.0035 to 0.0082); HBSC 2014, 0.0054 (0.0028 to 0.0081); HBSC 2018, 0.0077 (0.0046 to 0.0108); and HBSC 2022, 0.0104 (0.0073 to 0.0136). The corresponding estimates for PISA school belonging were 0.0073 (0.0046 to 0.0101) in 2022 and 0.0043 (0.0017 to 0.0070) in 2025. All six estimates survived the broader 54-test Holm family recorded in `results/peer_similarity/social_core.csv`. The coefficients are small and outcome scales differ; these analyses support directional consistency, not a common pooled effect. They are post-hoc robustness analyses and should not be presented as preregistered confirmation.
 
+| Dataset | Outcome | N | Systems | Estimate per 10 pp (95% CI) | Holm-adjusted p, 54-test family |
+|---|---|---:|---:|---:|---:|
+| HBSC 2006 | Classmate support | 159,797 | 40 | 0.0058 (0.0035, 0.0082) | 0.0227 |
+| HBSC 2014 | Classmate support | 162,006 | 42 | 0.0045 (0.0003, 0.0086) | 0.2423 |
+| HBSC 2018 | Classmate support | 167,999 | 44 | 0.0071 (0.0034, 0.0108) | 0.0105 |
+| HBSC 2022 | Classmate support | 203,456 | 43 | 0.0116 (0.0068, 0.0163) | 0.0006 |
+| PISA 2022 | School belonging | 491,180 | 76 | 0.0073 (0.0046, 0.0101) | 0.00005 |
+| PISA 2025 | School belonging | 516,357 | 76 | 0.0043 (0.0017, 0.0070) | 0.0337 |
+
+**Correction to interpretation:** The HBSC 2014 estimate does *not* survive the 54-test family-wise correction (adjusted p=.242). Therefore, the split-sample corroboration is strong across four HBSC waves only in three of four waves after the broad correction, and across both PISA waves. The unadjusted confidence intervals are positive in all six. Do not state that all six survived the broader correction.
+
 ### 3.6 Other peer-context models
 The peer mean and relative-position models are secondary. The peer mean association was not uniformly consistent across PISA and HBSC outcomes. Relative activity position showed more consistent negative associations with favorable support/belonging outcomes in several models, but results varied by outcome and survey. These findings should be reported as secondary exploratory results, not used as the sole basis of the paper's central claim.
 
